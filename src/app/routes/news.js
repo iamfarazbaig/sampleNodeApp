@@ -1,7 +1,6 @@
 const dbConnection = require('../../config/dbConnection');
 
-module.exports = app => {
-  const connection = dbConnection();
+module.exports = (app, connection = dbConnection()) => {
 
   app.get('/news', (req, res) => {
     connection.query('SELECT * FROM news', (err, result) => {
